@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QDS-Guard · Quantum Signature Threat Detection</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='13' fill='none' stroke='%23338ced' stroke-width='3'/><circle cx='16' cy='16' r='4' fill='%23338ced'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2.5"/><ellipse cx="16" cy="16" rx="13" ry="5" fill="none" stroke="currentColor" stroke-width="1.5" transform="rotate(60 16 16)"/><circle cx="16" cy="16" r="3.5" fill="currentColor"/></svg>
+    <div>
+      <h1>QDS-Guard</h1>
+      <p>Quantum-inspired threat detection for teleportation-based digital signatures</p>
+    </div>
+  </div>
+  <div class="pills">
+    <span id="pill-session" class="pill">Session: not started</span>
+    <span id="pill-ledger" class="pill">Ledger: –</span>
+    <span id="pill-slots" class="pill">Key slots: –</span>
+    <button id="theme-toggle" class="ghost" title="Toggle light/dark">◐</button>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" class="tab active" data-tab="ops">Operations</button>
+  <button role="tab" class="tab" data-tab="analysis">Security analysis</button>
+  <button role="tab" class="tab" data-tab="ledger">Audit ledger</button>
+  <button role="tab" class="tab" data-tab="circuit">Quantum circuit</button>
+  <button role="tab" class="tab" data-tab="about">How it works</button>
+</nav>
+
+<main>
+<!-- ======================= OPERATIONS ======================= -->
+<section id="tab-ops" class="tabpanel active">
+  <div class="tiles">
+    <div class="tile"><span class="tile-label">Verifications</span><span id="t-total" class="tile-value">0</span></div>
+    <div class="tile"><span class="tile-label">Accepted (legitimate)</span><span id="t-ok" class="tile-value">0</span></div>
+    <div class="tile"><span class="tile-label">Threats blocked</span><span id="t-threat" class="tile-value">0</span></div>
+    <div class="tile"><span class="tile-label">Acceptance threshold s<sub>a</sub> / s<sub>v</sub></span><span id="t-th" class="tile-value small">–</span></div>
+    <div class="tile"><span class="tile-label">Forgery probability / bit</span><span id="t-pf" class="tile-value small">–</span></div>
+  </div>
+
+  <div class="grid3">
+    <!-- column 1 : setup -->
+    <div class="col">
+      <div class="card">
+        <h2><span class="step">1</span>Session setup</h2>
+        <form id="f-reset" class="form">
+          <label>Signature length L <small>(qubits / message bit)</small>
+            <input name="L" type="number" min="64" max="4096" step="64" value="512"></label>
+          <label>One-time key slots <small>(1 per message bit)</small>
+            <input name="n_slots" type="number" min="16" max="256" step="8" value="96"></label>
+          <label>Recipients
+            <input name="recipients" type="number" min="2" max="14" value="4"></label>
+          <label>Bell-pair fidelity F
+            <input name="fidelity" type="number" min="0.8" max="1" step="0.01" value="0.98"></label>
+          <label>Defend against coalitions of
+            <input name="coalition_size" type="number" min="1" max="12" value="1"></label>
+          <label class="check"><input name="symmetrize" type="checkbox" checked> Symmetrise qubits (anti-repudiation)</label>
+          <button type="submit" class="secondary">Reset session</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2><span class="step">2</span>Quantum key distribution</h2>
+        <p class="hint">Alice teleports every public-key qubit to each recipient over a Bell pair, then 20% of positions are opened to test the channel.</p>
+        <form id="f-dist" class="form">
+          <label>Adversary during distribution
+            <select name="attack">
+              <option value="">None (honest run)</option>
+              <option value="intercept">Eve: intercept-resend on entanglement</option>
+              <option value="classical">Eve: tamper with classical bits (m1, m2)</option>
+              <option value="dishonest">Dishonest Alice: inconsistent states (repudiation)</option>
+            </select></label>
+          <label>Targeted recipient <select name="target" class="sel-recipients"></select></label>
+          <button type="submit" class="primary" id="btn-dist">Teleport public keys</button>
+        </form>
+        <table class="mini" id="links"><thead><tr><th>Link</th><th>Test QBER</th><th>Verdict</th></tr></thead><tbody></tbody></table>
+        <div id="session-verdict" class="note"></div>
+      </div>
+    </div>
+
+    <!-- column 2 : sign / attack -->
+    <div class="col">
+      <div class="card">
+        <h2><span class="step">3</span>Sign &amp; verify</h2>
+        <form id="f-sign" class="form row">
+          <input name="message" placeholder="Message (text, or raw bits like 1011)" value="PAY 42" maxlength="12">
+          <button class="primary" type="submit">Sign as Alice</button>
+        </form>
+        <div id="sigs" class="siglist"><p class="hint">No signatures yet.</p></div>
+      </div>
+
+      <div class="card">
+        <h2><span class="step">4</span>Attack lab</h2>
+        <p class="hint">Launch an attack; the detector decides from measurement statistics and protocol rules only, with no machine learning.</p>
+        <div class="form row">
+          <label>Victim verifier <select id="atk-target" class="sel-recipients"></select></label>
+          <label>Coalition size <input id="atk-size" type="number" min="2" max="13" value="3"></label>
+        </div>
+        <div class="attack-grid">
+          <button data-attack="forgery"><b>Forgery</b><span>Insider measures own copies, claims outcomes</span></button>
+          <button data-attack="coalition"><b>Coalition forgery</b><span>Colluders pool copies &amp; eliminate bases</span></button>
+          <button data-attack="impersonation"><b>Impersonation</b><span>Outsider guesses a key at random</span></button>
+          <button data-attack="tamper"><b>Message tampering</b><span>MITM flips bits of a signed message</span></button>
+          <button data-attack="replay"><b>Replay</b><span>Re-submit an already verified signature</span></button>
+          <button data-attack="replay_nonce"><b>Replay, new nonce</b><span>Same key material, fresh metadata</span></button>
+          <button data-attack="unauthorized"><b>Unauthorized verification</b><span>Unregistered party tries to verify</span></button>
+          <button data-attack="all" class="all"><b>Run full attack suite</b><span>All seven attacks in sequence</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- column 3 : results -->
+    <div class="col">
+      <div class="card">
+        <div class="card-head">
+          <h2>Measurement statistics</h2>
+          <button class="ghost small" id="btn-table">Table view</button>
+        </div>
+        <p class="hint">Mismatch rate measured per verification against the decision thresholds.</p>
+        <div id="chart-events" class="chart"></div>
+        <div id="table-events" class="hidden"></div>
+      </div>
+      <div class="card feed-card">
+        <h2>Detection feed</h2>
+        <ol id="feed" class="feed"><li class="hint">Events will appear here.</li></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= ANALYSIS ======================= -->
+<section id="tab-analysis" class="tabpanel">
+  <div class="card">
+    <h2>Security analysis: exact binomial tails and Hoeffding bounds</h2>
+    <form id="f-analysis" class="form row">
+      <label>Honest error rate e <input name="e" type="number" min="0" max="0.15" step="0.005" value="0.02"></label>
+      <label>Coalition size k <input name="k" type="number" min="1" max="12" value="1"></label>
+      <label>Operating L <input name="L" type="number" min="32" max="8192" step="32" value="512"></label>
+      <button class="primary" type="submit">Recompute</button>
+    </form>
+    <div class="tiles" id="an-tiles"></div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h2>Forgery probability vs signature length</h2>
+      <div id="chart-forgery" class="chart tall"></div>
+    </div>
+    <div class="card">
+      <h2>Coalition resistance</h2>
+      <p class="hint">Mismatch rate the best simulated coalition achieves, and the L needed to keep both forgery and honest rejection ≤ 10⁻⁶.</p>
+      <div id="chart-coalition" class="chart"></div>
+      <table class="mini" id="coal-table"><thead><tr><th>Colluders k</th><th>Forger mismatch p<sub>f</sub></th><th>Required L</th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= LEDGER ======================= -->
+<section id="tab-ledger" class="tabpanel">
+  <div class="card">
+    <div class="card-head">
+      <h2>Hash-chained audit ledger</h2>
+      <div class="actions">
+        <span id="chain-state" class="pill">–</span>
+        <a class="button ghost small" href="/api/ledger/export" download>Export JSON</a>
+        <button class="ghost small" id="btn-ledger-refresh">Refresh</button>
+      </div>
+    </div>
+    <p class="hint">Every distribution, symmetrisation and verification is a block whose SHA-256 hash covers the previous block. Use <b>Tamper</b> to alter a past record and watch the integrity check fail.</p>
+    <div class="table-wrap"><table class="data" id="ledger-table"><thead><tr><th>#</th><th>Type</th><th>Details</th><th>Prev hash</th><th>Hash</th><th>Integrity</th><th></th></tr></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+<!-- ======================= CIRCUIT ======================= -->
+<section id="tab-circuit" class="tabpanel">
+  <div class="grid2">
+    <div class="card">
+      <h2>Teleportation circuit for one public-key qubit</h2>
+      <form id="f-circuit" class="form row">
+        <label>Pauli eigenstate
+          <select name="state">
+            <option value="X,0">|+⟩ (X, +1)</option><option value="X,1">|−⟩ (X, −1)</option>
+            <option value="Y,0">|+i⟩ (Y, +1)</option><option value="Y,1">|−i⟩ (Y, −1)</option>
+            <option value="Z,0">|0⟩ (Z, +1)</option><option value="Z,1">|1⟩ (Z, −1)</option>
+          </select></label>
+      </form>
+      <div id="circuit-svg" class="circuit"></div>
+      <p class="hint">q0 is prepared in the eigenstate, q1–q2 form |Φ⁺⟩, a Bell measurement yields (m1, m2), and the receiver applies Z<sup>m1</sup>X<sup>m2</sup> then measures in the key basis.</p>
+    </div>
+    <div class="card">
+      <h2>Gate-level verification</h2>
+      <table class="mini" id="circ-table"><thead><tr><th>State</th><th>Teleported correctly</th></tr></thead><tbody></tbody></table>
+      <p id="circ-bell" class="hint"></p>
+      <p id="circ-qiskit" class="hint"></p>
+      <h3>OpenQASM 2.0</h3>
+      <pre id="qasm" class="code"></pre>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= ABOUT ======================= -->
+<section id="tab-about" class="tabpanel">
+  <div class="card prose">
+    <h2>How QDS-Guard detects threats</h2>
+    <ol>
+      <li><b>Keys.</b> For every message bit value, Alice's private key is a list of random (basis ∈ {X,Y,Z}, bit) pairs. The public key is the matching Pauli eigenstates.</li>
+      <li><b>Teleportation.</b> Each qubit is teleported to every recipient over a Bell pair; the receiver applies the Pauli correction Z<sup>m1</sup>X<sup>m2</sup>.</li>
+      <li><b>Channel test.</b> A public random 20% of positions is opened. A Hoeffding upper bound on the QBER above 11% means <i>quantum channel manipulation</i> and the whole session aborts. Unequal QBERs between recipients (two-proportion z-test) means the signer sent <i>inconsistent states</i>, which is a repudiation set-up.</li>
+      <li><b>Symmetrisation.</b> Recipients secretly shuffle their copies so the signer can't target one of them.</li>
+      <li><b>Verification.</b> The verifier measures each stored qubit in the claimed basis and counts mismatches. A legitimate signature gives ≈ e (exactly 0 on a perfect channel). A forger with one copy gives ≈ 1/3, and a random key gives ≈ 1/2.</li>
+      <li><b>Decision.</b> A signature is accepted if every bit's mismatch rate is ≤ s<sub>a</sub> (s<sub>v</sub> when it was forwarded). Otherwise a binomial likelihood-ratio test labels it forgery, impersonation/tampering or channel degradation.</li>
+      <li><b>Protocol rules.</b> Unregistered verifiers are refused. Re-used digests, nonces or one-time key slots are replays: those quantum states have already been measured.</li>
+      <li><b>Ledger.</b> Every decision is written to a SHA-256 hash chain, so any later edit is detectable.</li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<div id="tooltip" class="tooltip" role="tooltip"></div>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+numpy>=1.24
+matplotlib>=3.7
+# optional: run the teleportation circuit on Qiskit
+# qiskit>=1.0
+# qiskit-aer>=0.14

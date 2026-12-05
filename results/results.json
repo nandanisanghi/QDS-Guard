@@ -1,0 +1,577 @@
+{
+  "config": {
+    "L": 512,
+    "trials": 40,
+    "fidelity": 0.98
+  },
+  "scenarios": [
+    {
+      "scenario": "Legitimate signature",
+      "expected": "NONE",
+      "acceptance_rate": 1.0,
+      "correct_classification_rate": 1.0,
+      "labels": {
+        "NONE": 40
+      },
+      "mean_mismatch_rate": 0.01265869140625,
+      "mean_time_ms": 4.050489999997353
+    },
+    {
+      "scenario": "Legitimate (forwarded, s_v)",
+      "expected": "NONE",
+      "acceptance_rate": 1.0,
+      "correct_classification_rate": 1.0,
+      "labels": {
+        "NONE": 40
+      },
+      "mean_mismatch_rate": 0.0126708984375,
+      "mean_time_ms": 3.502127499996277
+    },
+    {
+      "scenario": "Forgery (insider)",
+      "expected": "FORGERY",
+      "acceptance_rate": 0.0,
+      "correct_classification_rate": 1.0,
+      "labels": {
+        "FORGERY": 40
+      },
+      "mean_mismatch_rate": 0.3430419921875,
+      "mean_time_ms": 3.469467500030987
+    },
+    {
+      "scenario": "Impersonation (outsider)",
+      "expected": "IMPERSONATION_OR_TAMPERING",
+      "acceptance_rate": 0.0,
+      "correct_classification_rate": 1.0,
+      "labels": {
+        "IMPERSONATION_OR_TAMPERING": 40
+      },
+      "mean_mismatch_rate": 0.497454833984375,
+      "mean_time_ms": 3.439594999952078
+    },
+    {
+      "scenario": "Message tampering",
+      "expected": "IMPERSONATION_OR_TAMPERING",
+      "acceptance_rate": 0.0,
+      "correct_classification_rate": 1.0,
+      "labels": {
+        "IMPERSONATION_OR_TAMPERING": 40
+      },
+      "mean_mismatch_rate": 0.50322265625,
+      "mean_time_ms": 3.276960000005147
+    },
+    {
+      "scenario": "Replay (identical)",
+      "expected": "REPLAY_ATTACK",
+      "acceptance_rate": 0.0,
+      "correct_classification_rate": 1.0,
+      "labels": {
+        "REPLAY_ATTACK": 40
+      },
+      "mean_mismatch_rate": 0.0,
+      "mean_time_ms": 0.6551300000069205
+    },
+    {
+      "scenario": "Replay (new nonce)",
+      "expected": "REPLAY_ATTACK",
+      "acceptance_rate": 0.0,
+      "correct_classification_rate": 1.0,
+      "labels": {
+        "REPLAY_ATTACK": 40
+      },
+      "mean_mismatch_rate": 0.0,
+      "mean_time_ms": 0.5605724999782069
+    },
+    {
+      "scenario": "Unauthorized verification",
+      "expected": "UNAUTHORIZED_VERIFICATION",
+      "acceptance_rate": 0.0,
+      "correct_classification_rate": 1.0,
+      "labels": {
+        "UNAUTHORIZED_VERIFICATION": 40
+      },
+      "mean_mismatch_rate": 0.0,
+      "mean_time_ms": 0.3564899999901172
+    },
+    {
+      "scenario": "Channel: intercept-resend",
+      "expected": "QUANTUM_CHANNEL_MANIPULATION",
+      "acceptance_rate": 0.0,
+      "correct_classification_rate": 1.0,
+      "labels": {
+        "QUANTUM_CHANNEL_MANIPULATION": 40
+      },
+      "mean_mismatch_rate": 0.3339599609375,
+      "mean_time_ms": 1595.345134999991
+    },
+    {
+      "scenario": "Channel: classical-bit tampering",
+      "expected": "QUANTUM_CHANNEL_MANIPULATION",
+      "acceptance_rate": 0.0,
+      "correct_classification_rate": 1.0,
+      "labels": {
+        "QUANTUM_CHANNEL_MANIPULATION": 40
+      },
+      "mean_mismatch_rate": 0.5005279541015625,
+      "mean_time_ms": 1335.0405700000238
+    }
+  ],
+  "forgery_vs_L": [
+    {
+      "L": 8,
+      "s_a": 0.12666666666666665,
+      "s_v": 0.23333333333333328,
+      "forgery_exact": 0.18438443169569277,
+      "forgery_hoeffding": 0.83356429229057,
+      "honest_fail_exact": 0.010336892098739177,
+      "honest_fail_hoeffding": 0.8335642922905702,
+      "forgery_empirical": 0.169
+    },
+    {
+      "L": 16,
+      "s_a": 0.12666666666666665,
+      "s_v": 0.23333333333333328,
+      "forgery_exact": 0.15250436013195987,
+      "forgery_hoeffding": 0.694829429381879,
+      "honest_fail_exact": 0.0036853533701796284,
+      "honest_fail_hoeffding": 0.6948294293818792,
+      "forgery_empirical": 0.149
+    },
+    {
+      "L": 24,
+      "s_a": 0.12666666666666665,
+      "s_v": 0.23333333333333328,
+      "forgery_exact": 0.12385496296336759,
+      "forgery_hoeffding": 0.5791850015653666,
+      "honest_fail_exact": 0.0012340130982935367,
+      "honest_fail_hoeffding": 0.5791850015653668,
+      "forgery_empirical": 0.109
+    },
+    {
+      "L": 32,
+      "s_a": 0.12666666666666665,
+      "s_v": 0.23333333333333328,
+      "forgery_exact": 0.10083870296179775,
+      "forgery_hoeffding": 0.48278793593514757,
+      "honest_fail_exact": 0.0004105490885565286,
+      "honest_fail_hoeffding": 0.48278793593514785,
+      "forgery_empirical": 0.091
+    },
+    {
+      "L": 48,
+      "s_a": 0.12666666666666665,
+      "s_v": 0.23333333333333328,
+      "forgery_exact": 0.06775379493298918,
+      "forgery_hoeffding": 0.3354552660382737,
+      "honest_fail_exact": 4.5894496118731544e-05,
+      "honest_fail_hoeffding": 0.33545526603827397,
+      "forgery_empirical": 0.0536
+    },
+    {
+      "L": 64,
+      "s_a": 0.12666666666666665,
+      "s_v": 0.23333333333333328,
+      "forgery_exact": 0.02471035232275978,
+      "forgery_hoeffding": 0.23308419108452014,
+      "honest_fail_exact": 5.220026597471941e-06,
+      "honest_fail_hoeffding": 0.23308419108452041,
+      "forgery_empirical": 0.0164
+    },
+    {
+      "L": 96,
+      "s_a": 0.12666666666666665,
+      "s_v": 0.23333333333333328,
+      "forgery_exact": 0.012538968209692655,
+      "forgery_hoeffding": 0.11253023551280898,
+      "honest_fail_exact": 7.023120823375662e-08,
+      "honest_fail_hoeffding": 0.11253023551280918,
+      "forgery_empirical": null
+    },
+    {
+      "L": 128,
+      "s_a": 0.12666666666666665,
+      "s_v": 0.23333333333333328,
+      "forgery_exact": 0.0035630373865463884,
+      "forgery_hoeffding": 0.0543282401335251,
+      "honest_fail_exact": 9.779951517777371e-10,
+      "honest_fail_hoeffding": 0.05432824013352522,
+      "forgery_empirical": null
+    },
+    {
+      "L": 192,
+      "s_a": 0.12666666666666665,
+      "s_v": 0.23333333333333328,
+      "forgery_exact": 0.0005575463112700486,
+      "forgery_hoeffding": 0.012663053904568254,
+      "honest_fail_exact": 2.0116634633351737e-13,
+      "honest_fail_hoeffding": 0.0126630539045683,
+      "forgery_empirical": null
+    },
+    {
+      "L": 256,
+      "s_a": 0.12666666666666665,
+      "s_v": 0.23333333333333328,
+      "forgery_exact": 9.08064296387994e-05,
+      "forgery_hoeffding": 0.0029515576760059674,
+      "honest_fail_exact": 4.3298047651710354e-17,
+      "honest_fail_hoeffding": 0.0029515576760059804,
+      "forgery_empirical": null
+    },
+    {
+      "L": 384,
+      "s_a": 0.12666666666666665,
+      "s_v": 0.23333333333333328,
+      "forgery_exact": 2.567322257153668e-06,
+      "forgery_hoeffding": 0.00016035293419000132,
+      "honest_fail_exact": 2.153245470030353e-24,
+      "honest_fail_hoeffding": 0.00016035293419000245,
+      "forgery_empirical": null
+    },
+    {
+      "L": 512,
+      "s_a": 0.12666666666666665,
+      "s_v": 0.23333333333333328,
+      "forgery_exact": 7.61056402358604e-08,
+      "forgery_hoeffding": 8.711692714789747e-06,
+      "honest_fail_exact": 1.1276540497868963e-31,
+      "honest_fail_hoeffding": 8.711692714789825e-06,
+      "forgery_empirical": null
+    },
+    {
+      "L": 768,
+      "s_a": 0.12666666666666665,
+      "s_v": 0.23333333333333328,
+      "forgery_exact": 7.190921007472425e-11,
+      "forgery_hoeffding": 2.5713063503342897e-08,
+      "honest_fail_exact": 4.661676682126442e-47,
+      "honest_fail_hoeffding": 2.571306350334326e-08,
+      "forgery_empirical": null
+    },
+    {
+      "L": 1024,
+      "s_a": 0.12666666666666665,
+      "s_v": 0.23333333333333328,
+      "forgery_exact": 4.194049216208531e-14,
+      "forgery_hoeffding": 7.589358995692074e-11,
+      "honest_fail_exact": 1.4687979928154065e-61,
+      "honest_fail_hoeffding": 7.58935899569221e-11,
+      "forgery_empirical": null
+    }
+  ],
+  "noise_sweep": [
+    {
+      "bell_fidelity": 1.0,
+      "mean_test_qber": 0.0,
+      "distribution_abort_rate": 0.0,
+      "honest_acceptance": 1.0,
+      "forgery_detection": 1.0,
+      "impersonation_detection": 1.0
+    },
+    {
+      "bell_fidelity": 0.99,
+      "mean_test_qber": 0.006195068359375,
+      "distribution_abort_rate": 0.0,
+      "honest_acceptance": 1.0,
+      "forgery_detection": 1.0,
+      "impersonation_detection": 1.0
+    },
+    {
+      "bell_fidelity": 0.98,
+      "mean_test_qber": 0.012908935546875,
+      "distribution_abort_rate": 0.0,
+      "honest_acceptance": 1.0,
+      "forgery_detection": 1.0,
+      "impersonation_detection": 1.0
+    },
+    {
+      "bell_fidelity": 0.97,
+      "mean_test_qber": 0.019720458984375,
+      "distribution_abort_rate": 0.0,
+      "honest_acceptance": 1.0,
+      "forgery_detection": 1.0,
+      "impersonation_detection": 1.0
+    },
+    {
+      "bell_fidelity": 0.96,
+      "mean_test_qber": 0.025982666015625,
+      "distribution_abort_rate": 0.0,
+      "honest_acceptance": 1.0,
+      "forgery_detection": 1.0,
+      "impersonation_detection": 1.0
+    },
+    {
+      "bell_fidelity": 0.95,
+      "mean_test_qber": 0.032244873046875,
+      "distribution_abort_rate": 0.0,
+      "honest_acceptance": 1.0,
+      "forgery_detection": 1.0,
+      "impersonation_detection": 1.0
+    },
+    {
+      "bell_fidelity": 0.94,
+      "mean_test_qber": 0.038800048828125,
+      "distribution_abort_rate": 0.0,
+      "honest_acceptance": 1.0,
+      "forgery_detection": 1.0,
+      "impersonation_detection": 1.0
+    },
+    {
+      "bell_fidelity": 0.93,
+      "mean_test_qber": 0.045330810546875,
+      "distribution_abort_rate": 0.0,
+      "honest_acceptance": 1.0,
+      "forgery_detection": 1.0,
+      "impersonation_detection": 1.0
+    },
+    {
+      "bell_fidelity": 0.92,
+      "mean_test_qber": 0.05201416015625,
+      "distribution_abort_rate": 0.0,
+      "honest_acceptance": 1.0,
+      "forgery_detection": 1.0,
+      "impersonation_detection": 1.0
+    },
+    {
+      "bell_fidelity": 0.9,
+      "mean_test_qber": 0.06566162109375,
+      "distribution_abort_rate": 0.0,
+      "honest_acceptance": 1.0,
+      "forgery_detection": 1.0,
+      "impersonation_detection": 1.0
+    },
+    {
+      "bell_fidelity": 0.88,
+      "mean_test_qber": 0.07880859375,
+      "distribution_abort_rate": 0.4,
+      "honest_acceptance": 1.0,
+      "forgery_detection": 1.0,
+      "impersonation_detection": 1.0
+    }
+  ],
+  "performance": [
+    {
+      "L": 64,
+      "verify_ms_8bit_msg": 1.1738999996850907,
+      "verify_us_per_qubit": 2.292773436884943,
+      "distribution_ms": 153.40869999999995,
+      "teleported_qubits": 10240
+    },
+    {
+      "L": 128,
+      "verify_ms_8bit_msg": 1.52669999988575,
+      "verify_us_per_qubit": 1.4909179686384277,
+      "distribution_ms": 326.52239999970334,
+      "teleported_qubits": 20480
+    },
+    {
+      "L": 256,
+      "verify_ms_8bit_msg": 1.9594999998844287,
+      "verify_us_per_qubit": 0.9567871093185687,
+      "distribution_ms": 538.1862999997793,
+      "teleported_qubits": 40960
+    },
+    {
+      "L": 512,
+      "verify_ms_8bit_msg": 2.2103000001152395,
+      "verify_us_per_qubit": 0.5396240234656347,
+      "distribution_ms": 1102.5641999999607,
+      "teleported_qubits": 81920
+    },
+    {
+      "L": 1024,
+      "verify_ms_8bit_msg": 5.390799999986484,
+      "verify_us_per_qubit": 0.6580566406233501,
+      "distribution_ms": 2553.2469999998284,
+      "teleported_qubits": 163840
+    },
+    {
+      "L": 2048,
+      "verify_ms_8bit_msg": 5.738800000017363,
+      "verify_us_per_qubit": 0.3502685546885598,
+      "distribution_ms": 4770.445500000278,
+      "teleported_qubits": 327680
+    }
+  ],
+  "coalition": [
+    {
+      "k": 1,
+      "p_forge_model": 0.3333333333333333,
+      "mean_mismatch_simulated": 0.34619140625,
+      "detection_default_thresholds": 1.0,
+      "detection_tuned_thresholds": 1.0,
+      "tuned_s_a": 0.12666666666666665,
+      "tuned_forgery_exact": 7.61056402358604e-08,
+      "min_L_for_1e-6": 419
+    },
+    {
+      "k": 2,
+      "p_forge_model": 0.33365,
+      "mean_mismatch_simulated": 0.3436279296875,
+      "detection_default_thresholds": 1.0,
+      "detection_tuned_thresholds": 1.0,
+      "tuned_s_a": 0.126768,
+      "tuned_forgery_exact": 7.050067656973868e-08,
+      "min_L_for_1e-6": 425
+    },
+    {
+      "k": 3,
+      "p_forge_model": 0.33379166666666665,
+      "mean_mismatch_simulated": 0.3425048828125,
+      "detection_default_thresholds": 1.0,
+      "detection_tuned_thresholds": 1.0,
+      "tuned_s_a": 0.12681333333333333,
+      "tuned_forgery_exact": 6.812490013433604e-08,
+      "min_L_for_1e-6": 425
+    },
+    {
+      "k": 4,
+      "p_forge_model": 0.24924166666666667,
+      "mean_mismatch_simulated": 0.26435546875,
+      "detection_default_thresholds": 1.0,
+      "detection_tuned_thresholds": 1.0,
+      "tuned_s_a": 0.09975733333333334,
+      "tuned_forgery_exact": 7.847910356374647e-06,
+      "min_L_for_1e-6": 637
+    },
+    {
+      "k": 5,
+      "p_forge_model": 0.20933333333333334,
+      "mean_mismatch_simulated": 0.2258544921875,
+      "detection_default_thresholds": 1.0,
+      "detection_tuned_thresholds": 1.0,
+      "tuned_s_a": 0.08698666666666667,
+      "tuned_forgery_exact": 6.216880849703056e-05,
+      "min_L_for_1e-6": 802
+    },
+    {
+      "k": 6,
+      "p_forge_model": 0.207525,
+      "mean_mismatch_simulated": 0.225830078125,
+      "detection_default_thresholds": 1.0,
+      "detection_tuned_thresholds": 1.0,
+      "tuned_s_a": 0.086408,
+      "tuned_forgery_exact": 8.968554703096465e-05,
+      "min_L_for_1e-6": 814
+    },
+    {
+      "k": 8,
+      "p_forge_model": 0.11424166666666667,
+      "mean_mismatch_simulated": 0.1482421875,
+      "detection_default_thresholds": 0.5,
+      "detection_tuned_thresholds": 1.0,
+      "tuned_s_a": 0.056557333333333334,
+      "tuned_forgery_exact": 0.004894894510426565,
+      "min_L_for_1e-6": 1728
+    },
+    {
+      "k": 10,
+      "p_forge_model": 0.07849166666666667,
+      "mean_mismatch_simulated": 0.101904296875,
+      "detection_default_thresholds": 0.0,
+      "detection_tuned_thresholds": 1.0,
+      "tuned_s_a": 0.04511733333333333,
+      "tuned_forgery_exact": 0.018967236322573727,
+      "min_L_for_1e-6": 2866
+    }
+  ],
+  "repudiation": [
+    {
+      "corruption": 0.0,
+      "symmetrize": false,
+      "session_flagged": 0.0,
+      "repudiation_success": 0.0,
+      "both_accept": 1.0
+    },
+    {
+      "corruption": 0.0,
+      "symmetrize": true,
+      "session_flagged": 0.0,
+      "repudiation_success": 0.0,
+      "both_accept": 1.0
+    },
+    {
+      "corruption": 0.01,
+      "symmetrize": false,
+      "session_flagged": 0.0,
+      "repudiation_success": 0.0,
+      "both_accept": 1.0
+    },
+    {
+      "corruption": 0.01,
+      "symmetrize": true,
+      "session_flagged": 0.0,
+      "repudiation_success": 0.0,
+      "both_accept": 1.0
+    },
+    {
+      "corruption": 0.02,
+      "symmetrize": false,
+      "session_flagged": 0.0,
+      "repudiation_success": 0.0,
+      "both_accept": 1.0
+    },
+    {
+      "corruption": 0.02,
+      "symmetrize": true,
+      "session_flagged": 0.0,
+      "repudiation_success": 0.0,
+      "both_accept": 1.0
+    },
+    {
+      "corruption": 0.05,
+      "symmetrize": false,
+      "session_flagged": 0.4,
+      "repudiation_success": 0.0,
+      "both_accept": 0.6
+    },
+    {
+      "corruption": 0.05,
+      "symmetrize": true,
+      "session_flagged": 0.4,
+      "repudiation_success": 0.0,
+      "both_accept": 0.6
+    },
+    {
+      "corruption": 0.1,
+      "symmetrize": false,
+      "session_flagged": 1.0,
+      "repudiation_success": 0.0,
+      "both_accept": 0.0
+    },
+    {
+      "corruption": 0.1,
+      "symmetrize": true,
+      "session_flagged": 1.0,
+      "repudiation_success": 0.0,
+      "both_accept": 0.0
+    },
+    {
+      "corruption": 0.2,
+      "symmetrize": false,
+      "session_flagged": 1.0,
+      "repudiation_success": 0.0,
+      "both_accept": 0.0
+    },
+    {
+      "corruption": 0.2,
+      "symmetrize": true,
+      "session_flagged": 1.0,
+      "repudiation_success": 0.0,
+      "both_accept": 0.0
+    },
+    {
+      "corruption": 0.4,
+      "symmetrize": false,
+      "session_flagged": 1.0,
+      "repudiation_success": 0.0,
+      "both_accept": 0.0
+    },
+    {
+      "corruption": 0.4,
+      "symmetrize": true,
+      "session_flagged": 1.0,
+      "repudiation_success": 0.0,
+      "both_accept": 0.0
+    }
+  ]
+}
